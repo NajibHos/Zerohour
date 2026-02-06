@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ZeroHour
 
-## Getting Started
+A countdown timer for students preparing for the GST (Guccho) admission exam in Bangladesh.
 
-First, run the development server:
+## What's This About?
+
+I've built ZeroHour because exam prep can be stressful, and sometimes you just need a simple way to see how much time you have left. No fancy features, no distractions—just a clean countdown to keep you focused.
+
+The GST exam has different dates for different groups (Science, Arts, Commerce). So I've made it easy to switch between them and see exactly how many days, hours, minutes, and seconds you've got.
+
+## Features
+
+- **Real-time countdown** - Updates every second so you always know where you stand
+- **Three exam groups** - Toggle between Science, Arts, and Commerce dates
+- **Clean interface** - No clutter, just the numbers that matter
+- **Remembers your choice** - Your selected group saves automatically
+- **Works offline** - Once loaded, it'll keep ticking even without internet
+
+## Exam Dates
+
+- **Science Group** - April 10, 2026
+- **Arts Group** - April 3, 2026
+- **Commerce Group** - March 27, 2026
+
+## Tech Stack
+
+I've kept it simple and modern:
+
+- **Next.js** - React framework for the UI
+- **Zustand** - Lightweight state management
+- **TypeScript** - Type safety (because bugs are annoying)
+- **Tailwind CSS** - Styling that doesn't get in the way
+- **shadcn/ui** - Beautiful components out of the box
+
+## How It Works
+
+The magic happens in two places:
+
+1. **The Store** (`store/exam-store.ts`) - Holds all three exam dates and remembers which group you picked
+2. **The Hook** (`hooks/useCountdown.ts`) - Does the math every second to calculate days, hours, minutes, and seconds remaining
+
+The countdown updates in real-time using a simple interval that runs every 1000ms. Nothing fancy, just reliable.
+
+## Running Locally
 
 ```bash
+# Clone the repo
+git clone <https://github.com/NajibHos/Zerohour>
+
+# Install dependencies
+npm install
+# or
+yarn install
+
+# Fire it up
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit `http://localhost:3000` and you're good to go.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What's Next?
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This is just v1. I'm keeping it simple for now, but here are some ideas I'm thinking about:
 
-## Learn More
+- Visual calendar to track days
+- Study milestones and goals
+- Daily motivational quotes
+- PWA support for home screen installation
+- Browser notifications (maybe?)
+- Progress tracking over time
 
-To learn more about Next.js, take a look at the following resources:
+## Why We Made This
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Honestly? I'm a student too. The GST exam is a big deal, and I wanted something better than checking the calendar app every day. Something that shows you the urgency but also keeps you motivated.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Plus, it was a fun excuse to learn Next.js and Zustand. Win-win.
 
-## Deploy on Vercel
+## Contributing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Found a bug? Have an idea? Feel free to open an issue or submit a PR. We're all learning here.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT - Do whatever you want with it. If it helps you or someone you know, that's good enough for us.
+
+---
+
+Built with ☕ and a bit of exam stress by a student, for students.
+
+**Good luck with your prep! You've got this! 💪**

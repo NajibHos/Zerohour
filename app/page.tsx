@@ -1,65 +1,165 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { Card, CardContent } from "@/components/ui/card";
+import { useCountdown } from "@/hooks/useCountdown";
+import { ExamGroup, useExamStore } from "./store/exam-store";
+import { Button } from "@/components/ui/button";
+
+const groupLabels: Record<ExamGroup, string> = {
+  science: 'Science',
+  arts: 'Arts',
+  commerce: 'Commerce'
+}
+
+const groupDates: Record<ExamGroup, string> = {
+  science: '10th April, 2026',
+  arts: '3rd April, 2026',
+  commerce: '27th March, 2026'
+}
+
+export default function Page() {
+  // get current selected group, exam dates from store
+  const selectedGroup = useExamStore((state) => state.selectedGroup);
+  const examDates = useExamStore((state) => state.examDates);
+  const setSelectedGroup = useExamStore((state) => state.setSelectedGroup);
+
+  // get the exam date for selected group
+  const examDateString = examDates[selectedGroup];
+  const examDate = new Date(examDateString);
+
+  // get remaining time
+  const timer = useCountdown(examDate);
+
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="h-auto w-full py-12 lg:py-10 flex justify-center items-center">
+      <div className="container flex flex-col justify-center items-center">
+        <div className="text-center">
+          <h2 className="text-sm font-medium text-muted-foreground">
+            GST Admission Exam Counter
+          </h2>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* Exam Date Display */}
+        <div className="mt-6 space-x-2 text-center">
+          <h2 className="text-3xl font-semibold inline-block
+            bg-gradient-to-b from-green-500 to-green-600
+            text-transparent bg-clip-text whitespace-pre-wrap"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {groupDates[selectedGroup]}
+          </h2>
+          <h2 className="text-sm font-semibold inline-block
+            bg-gradient-to-b from-black to-gray-500
+            dark:from-white dark:to-gray-500 bg-clip-text
+            leading-none whitespace-pre-wrap text-transparent"
           >
-            Documentation
-          </a>
+            {`(${selectedGroup})`}
+          </h2>
         </div>
-      </main>
+
+        {/* Group Toggle Buttons */}
+        <div className="w-full mt-18 flex justify-start items-center gap-3">
+          {(['science', 'arts', 'commerce'] as ExamGroup[]).map((group) => (
+            <Button
+              key={group}
+              variant={selectedGroup === group ? 'default' : 'outline'}
+              size='sm'
+              onClick={() => setSelectedGroup(group)}
+              className={
+                selectedGroup === group
+                  ? 'bg-gradient-to-r from-green-500 to-green-600'
+                  : ''
+              }
+            >
+              {groupLabels[group]}
+            </Button>
+          ))}
+        </div>
+
+        {/* timer cards */}
+        <div className="w-full py-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <Card>
+            <CardContent>
+              <div className="space-y-4 text-center">
+                <h2 className="text-5xl font-semibold
+                  bg-gradient-to-b from-black to-gray-500
+                  dark:from-white dark:to-gray-500
+                  bg-clip-text leading-none whitespace-pre-wrap text-transparent"
+                >
+                  {timer?.days}
+                </h2>
+                <h2 className="text-xl font-semibold
+                  bg-gradient-to-b from-black to-gray-500
+                  dark:from-white dark:to-gray-500
+                  bg-clip-text leading-none whitespace-pre-wrap text-transparent"
+                >
+                  Days
+                </h2>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent>
+              <div className="space-y-4 text-center">
+                <h2 className="text-5xl font-semibold
+                  bg-gradient-to-b from-black to-gray-500
+                  dark:from-white dark:to-gray-500
+                  bg-clip-text leading-none whitespace-pre-wrap text-transparent"
+                >
+                  {timer?.hours}
+                </h2>
+                <h2 className="text-xl font-semibold
+                  bg-gradient-to-b from-black to-gray-500
+                  dark:from-white dark:to-gray-500
+                  bg-clip-text leading-none whitespace-pre-wrap text-transparent"
+                >
+                  Hours
+                </h2>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent>
+              <div className="space-y-4 text-center">
+                <h2 className="text-5xl font-semibold
+                  bg-gradient-to-b from-black to-gray-500
+                  dark:from-white dark:to-gray-500
+                  bg-clip-text leading-none whitespace-pre-wrap text-transparent"
+                >
+                  {timer?.minutes}
+                </h2>
+                <h2 className="text-xl font-semibold
+                  bg-gradient-to-b from-black to-gray-500
+                  dark:from-white dark:to-gray-500
+                  bg-clip-text leading-none whitespace-pre-wrap text-transparent"
+                >
+                  Minutes
+                </h2>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent>
+              <div className="space-y-4 text-center">
+                <h2 className="text-5xl font-semibold
+                  bg-gradient-to-b from-black to-gray-500
+                  dark:from-white dark:to-gray-500
+                  bg-clip-text leading-none whitespace-pre-wrap text-transparent"
+                >
+                  {timer.seconds}
+                </h2>
+                <h2 className="text-xl font-semibold
+                  bg-gradient-to-b from-black to-gray-500
+                  dark:from-white dark:to-gray-500
+                  bg-clip-text leading-none whitespace-pre-wrap text-transparent"
+                >
+                  Seconds
+                </h2>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }
