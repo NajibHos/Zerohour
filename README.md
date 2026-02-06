@@ -45,7 +45,7 @@ The countdown updates in real-time using a simple interval that runs every 1000m
 
 ```bash
 # Clone the repo
-git clone <https://github.com/NajibHos/Zerohour>
+git clone https://github.com/NajibHos/Zerohour
 
 # Install dependencies
 npm install
